@@ -5,6 +5,7 @@ import {
   GraduationCap,
   HeartPulse,
   Briefcase,
+  Network,
   Github,
   ArrowUpRight,
   type LucideIcon,
@@ -17,6 +18,7 @@ const iconMap: Record<string, LucideIcon> = {
   GraduationCap,
   HeartPulse,
   Briefcase,
+  Network,
 };
 
 const colorMap: Record<string, { text: string; bg: string; ring: string; glow: string }> = {

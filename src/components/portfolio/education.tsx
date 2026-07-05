@@ -1,7 +1,14 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Network, GraduationCap, MapPin, Calendar, type LucideIcon } from "lucide-react";
+import {
+  Network,
+  GraduationCap,
+  MapPin,
+  CheckCircle2,
+  BookOpen,
+  type LucideIcon,
+} from "lucide-react";
 import { education, languages } from "@/lib/portfolio-data";
 import { SectionHeading } from "./section-heading";
 import { cn } from "@/lib/utils";
@@ -53,7 +60,7 @@ export function Education() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="group relative overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur transition-colors hover:border-primary/50 sm:p-7"
                 >
-                  <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
                     <div
                       className={cn(
                         "flex h-14 w-14 shrink-0 items-center justify-center rounded-xl ring-1 transition-transform group-hover:scale-110",
@@ -77,6 +84,10 @@ export function Education() {
                         >
                           {e.score}
                         </span>
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-600 dark:text-emerald-400">
+                          <CheckCircle2 className="h-3 w-3" />
+                          {e.status}
+                        </span>
                       </div>
                       <p className={cn("mt-1 text-sm font-medium", c.text)}>
                         {e.institution}
@@ -86,11 +97,27 @@ export function Education() {
                           <MapPin className="h-3 w-3 text-primary" />
                           {e.location}
                         </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <Calendar className="h-3 w-3 text-primary" />
-                          {e.period}
-                        </span>
                       </div>
+
+                      {/* Relevant coursework */}
+                      {"coursework" in e && e.coursework && (
+                        <div className="mt-4">
+                          <p className="mb-2 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
+                            <BookOpen className="h-3 w-3 text-primary" />
+                            Relevant Coursework
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {e.coursework.map((cw) => (
+                              <span
+                                key={cw}
+                                className="rounded border border-border/70 bg-background/40 px-2 py-0.5 text-[11px] text-foreground/75"
+                              >
+                                {cw}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -142,8 +169,8 @@ export function Education() {
               <p className="font-mono text-[11px] leading-relaxed text-muted-foreground">
                 <span className="text-primary">$</span> education --status
                 <br />
-                <span className="text-foreground/80">MCA in progress</span> ·
-                focused on network security & cloud infrastructure.
+                <span className="text-foreground/80">MCA completed</span> ·
+                specialized in networking, security &amp; cloud infrastructure.
               </p>
             </div>
           </motion.div>

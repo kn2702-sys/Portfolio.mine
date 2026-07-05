@@ -77,7 +77,7 @@ export function Navbar() {
                 {profile.lastName.split(" ")[0]}
               </span>
               <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-                {profile.headline.split("|")[0].trim()}
+                {profile.headline.split("•")[0].trim()}
               </span>
             </span>
           </button>

@@ -36,7 +36,7 @@ export function Footer() {
               <div>
                 <p className="text-sm font-semibold">{profile.name}</p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  {profile.headline.split("|")[0].trim()}
+                  {profile.headline.split("•")[0].trim()}
                 </p>
               </div>
             </div>

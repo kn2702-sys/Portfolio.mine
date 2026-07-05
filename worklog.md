@@ -54,3 +54,53 @@ Stage Summary:
 - Final lint: clean (0 errors, 0 warnings)
 - Dev server: running on port 3000, no runtime errors
 - Portfolio is production-ready, recruiter-friendly, modern & interactive
+
+---
+Task ID: UPDATE-1
+Agent: main (orchestrator)
+Task: Retarget portfolio to NOC/Network Support/Network Engineer core; fix LinkedIn URL, education dates, MCA status, CGPA; incorporate 2 new CVs
+
+Work Log:
+- Extracted & analyzed 2 new CVs: IT-Support-ROLE (Cloud/Technical/IT Support targeting) + PURE-NOC-ROLE (NOC Engineer/Network Support targeting)
+- Consolidated corrections across all 3 CVs: MCA CGPA = 9.59/10 (was 9.0), 7+ internships (was 5+), MCA completed (was in-progress), LinkedIn URL = kazi-nafis-nawaz-55b670393, Hindi = Professional Working (was Conversational), AWS has 2 certs (Architecting + Foundations)
+- Rewrote src/lib/portfolio-data.ts with NOC/Network Engineer core targeting:
+  * profile.roles → NOC Engineer, Network Support Engineer, Network Engineer, IT Infrastructure Engineer
+  * profile.headline → "NOC Engineer • Network Support"
+  * profile.summary → networking-first framing from NOC CV
+  * stats → 7+ internships, 11+ certs, 9.59 CGPA, 6 networking tools
+  * skillCategories → 5 categories reordered: Networking (Core) / Network Tools & Security / Cloud Infrastructure / OS & IT Support / Programming — with networking skills (TCP/IP, routing, switching, subnetting, DNS, DHCP, VLAN, VPN, NAT, ARP, ICMP, LAN/WAN, Wireshark, Cisco Packet Tracer) as primary
+  * experiences → reframed bullet points to emphasize networking (firewall policies, VPN, routing, connectivity) per NOC CV
+  * projects → reordered: Enterprise Network Design Lab (Cisco Packet Tracer/VLAN/routing) FIRST, then AI-Driven Fresher Job Portal, then Cloud-Hosted AI Learning Platform
+  * certifications → added AWS Cloud Foundations, renamed JNCIA→JNCIA-Junos
+  * education → removed period/dates, added status:"Completed", added coursework array for MCA (Computer Networks, Network Security, Cloud Computing, Operating Systems, Distributed Systems)
+  * languages → Hindi upgraded to "Professional Working" 82%
+- Updated hero.tsx: badge "Zero Trust Ready"→"Always-On Network" (Network icon), status "system_status:secured"→"network_status:operational" (99.9%), "Secure" pill→"Online", vendor chips reordered Cisco-first, CGPA 9.0→9.59, subtitle→"NOC · Network Support · IT Infrastructure", terminal prompt→"netstat --role", "Open to NOC / Network Support / IT Infrastructure roles"
+- Updated about.tsx: highlights→Networking Core / Firewall & Security / IT Support & Monitoring / Cloud Infrastructure; title→"Keeping networks always-on one packet at a time"; bio tags→TCP/IP, Routing & Switching, VLAN & VPN, Network Monitoring, Firewall Config, Python
+- Updated skills.tsx: icon map + Network, Server icons; category descriptions from data
+- Updated projects.tsx: icon map + Network icon
+- Updated education.tsx: removed Calendar/period, added CheckCircle2 status badge, added BookOpen coursework chips, footer text→"MCA completed"
+- Updated navbar.tsx + footer.tsx: headline split delimiter "|"→"•"
+- Updated digital-rain.tsx: keywords→TCP, IP, VLAN, DNS, DHCP, VPN, NAT, OSPF, BGP, ARP, ICMP, SSH
+- Updated layout.tsx metadata: title/description/keywords/OG/Twitter all NOC/Network-targeted
+- Fixed icon: MonitorCog→Server (safer lucide-react availability)
+- Removed unused Cpu import from about.tsx
+
+Verification (Agent Browser + VLM):
+- LinkedIn URL confirmed: https://www.linkedin.com/in/kazi-nafis-nawaz-55b670393/ ✓
+- Education: no dates ("2024"/"2026" not found in section) ✓
+- Education: "Completed" badge present ✓
+- Education: coursework (Computer Networks) present ✓
+- CGPA 9.59 displayed ✓
+- 7+ internships displayed ✓
+- 5 skills tabs confirmed: Networking (Core), Network Tools & Security, Cloud Infrastructure, OS & IT Support, Programming ✓
+- Skills tab switching works (OS & IT Support shows Windows/Linux/Incident Mgmt/Monitoring) ✓
+- VLM hero: "targeting NOC Engineer, Network Support Engineer, IT Infrastructure roles... clearly NOC/network-focused" ✓
+- VLM education: "No dates visible, Completed badge present, relevant coursework listed, CGPA 9.59 shown" ✓
+- No console errors, no page errors
+- Final lint: 0 errors, 0 warnings
+
+Stage Summary:
+- Portfolio successfully retargeted from cybersecurity to NOC/Network Support/Network Engineer core
+- All user-requested fixes applied: LinkedIn URL, education dates removed, MCA marked completed, CGPA corrected to 9.59
+- Network-focused skills, projects (Enterprise Network Design Lab as primary), and messaging throughout
+- Cybersecurity/cloud preserved as secondary "references" per user request

@@ -7,6 +7,8 @@ import {
   Cloud,
   Code2,
   Cpu,
+  Network,
+  Server,
   type LucideIcon,
 } from "lucide-react";
 import { skillCategories } from "@/lib/portfolio-data";
@@ -18,6 +20,8 @@ const iconMap: Record<string, LucideIcon> = {
   Cloud,
   Code2,
   Cpu,
+  Network,
+  Server,
 };
 
 const accentMap: Record<string, { text: string; bar: string; ring: string; bg: string }> = {
@@ -166,14 +170,7 @@ export function Skills() {
               </div>
               <h3 className="relative text-xl font-bold">{current.title}</h3>
               <p className="relative mt-2 text-sm text-muted-foreground">
-                {current.id === "network-security" &&
-                  "Hardening perimeters & east-west traffic with next-gen firewalls, Zero Trust and SASE."}
-                {current.id === "cloud" &&
-                  "Designing secure, scalable cloud topologies across AWS, Azure and Zscaler."}
-                {current.id === "programming" &&
-                  "Scripting automation, integrations and secure tooling across the stack."}
-                {current.id === "ai-tools" &&
-                  "Building full-stack apps & AI-powered features with modern frameworks."}
+                {current.description}
               </p>
               <div className="relative mt-6 flex flex-wrap gap-1.5">
                 {current.skills.slice(0, 4).map((s) => (

@@ -15,24 +15,30 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kazi Nafis Nawaz — Cloud Security & Network Automation Engineer",
+  title: "Kazi Nafis Nawaz — NOC Engineer & Network Support Specialist",
   description:
-    "Recruiter-friendly portfolio of Kazi Nafis Nawaz: MCA Networking student (CGPA 9.0), certified in Zero Trust Architecture & NGFW, with hands-on internships across Palo Alto, Zscaler, AWS, Azure, Fortinet & Juniper.",
+    "Portfolio of Kazi Nafis Nawaz: MCA Networking graduate (CGPA 9.59), skilled in TCP/IP, routing, switching, VLANs, VPN, firewalls, network monitoring & troubleshooting. 7+ industry internships across Cisco, Fortinet, Juniper, Palo Alto, AWS & Azure.",
   keywords: [
     "Kazi Nafis Nawaz",
-    "Cybersecurity Engineer",
-    "Cloud Security",
-    "Network Automation",
-    "Zero Trust Architecture",
+    "NOC Engineer",
+    "Network Support Engineer",
+    "Network Engineer",
+    "IT Infrastructure",
+    "Networking",
+    "TCP/IP",
+    "Routing and Switching",
+    "VLAN",
+    "VPN",
+    "Firewall",
+    "Cisco Packet Tracer",
+    "Wireshark",
+    "Junos CLI",
+    "FortiGate",
     "Palo Alto",
-    "Zscaler",
     "AWS",
     "Azure",
-    "Fortinet",
-    "Juniper",
-    "NGFW",
-    "SASE",
-    "Cortex XDR",
+    "Network Monitoring",
+    "IT Support",
     "MCA Networking",
     "SRMIST",
     "Portfolio",
@@ -51,17 +57,17 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "Kazi Nafis Nawaz — Cloud Security & Network Automation Engineer",
+    title: "Kazi Nafis Nawaz — NOC Engineer & Network Support Specialist",
     description:
-      "Certified Zero Trust & NGFW specialist. 5 industry internships across Palo Alto, Zscaler, AWS, Azure, Fortinet & Juniper.",
+      "MCA Networking graduate (CGPA 9.59). 7+ industry internships across Cisco, Fortinet, Juniper, Palo Alto, AWS & Azure.",
     type: "website",
     siteName: "Kazi Nafis Nawaz Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Kazi Nafis Nawaz — Cloud Security Engineer",
+    title: "Kazi Nafis Nawaz — NOC Engineer & Network Support",
     description:
-      "Certified Zero Trust & NGFW specialist with hands-on experience across 6 enterprise security vendors.",
+      "Networking & IT infrastructure specialist. TCP/IP, routing, switching, firewalls, VPN & network monitoring.",
   },
 };
 

@@ -7,9 +7,9 @@ import { useEffect, useRef } from "react";
  * Subtle, performant, and themed via the --primary CSS variable.
  */
 const GLYPHS =
-  "アカサタナハマヤラワ0123456789{}[]()<>/\\|=+-*&^%$#@!?ZTA-SASEXDRVPN";
+  "アカサタナハマヤラワ0123456789{}[]()<>/\\|=+-*&^%$#@!?TCP-IP-VLAN-DNS";
 
-const KEYWORDS = ["ZTA", "SASE", "XDR", "VPN", "NGFW", "IAM", "VPC", "ZTNA"];
+const KEYWORDS = ["TCP", "IP", "VLAN", "DNS", "DHCP", "VPN", "NAT", "OSPF", "BGP", "ARP", "ICMP", "SSH"];
 
 export function DigitalRain({ className = "" }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldCheck, Cpu, Cloud, Network, Target, Sparkles } from "lucide-react";
+import { ShieldCheck, Cloud, Network, Server, Target, Sparkles } from "lucide-react";
 import { profile, stats } from "@/lib/portfolio-data";
 import { SectionHeading } from "./section-heading";
 import { useCountUp } from "@/hooks/use-count-up";
@@ -40,24 +40,24 @@ function StatCard({
 
 const highlights = [
   {
+    icon: Network,
+    title: "Networking Core",
+    text: "TCP/IP, routing & switching, VLANs, VPN, DNS/DHCP, subnetting — the fundamentals that keep networks reachable.",
+  },
+  {
     icon: ShieldCheck,
-    title: "Zero Trust Mindset",
-    text: "Certified in ZTA & NGFW — designs identity-aware, least-privilege access policies.",
+    title: "Firewall & Security",
+    text: "Configured Palo Alto NGFW, FortiGate policies, VPN tunnels and Junos CLI routing across 7+ internships.",
+  },
+  {
+    icon: Server,
+    title: "IT Support & Monitoring",
+    text: "Windows/Linux admin, incident management, network monitoring, remote troubleshooting and ticketing.",
   },
   {
     icon: Cloud,
-    title: "Cloud-Native Security",
-    text: "Hands-on with AWS VPC/IAM/EC2, Azure & Zscaler Zero Trust Exchange.",
-  },
-  {
-    icon: Network,
-    title: "Network Defense",
-    text: "Configured Palo Alto & FortiGate firewalls, VPN tunnels and Junos CLI routing.",
-  },
-  {
-    icon: Cpu,
-    title: "Builds With Code",
-    text: "Python, React & Node.js to ship secure, practical automation & tooling.",
+    title: "Cloud Infrastructure",
+    text: "Hands-on with AWS VPC/IAM/EC2, Azure and Zscaler Zero Trust Exchange for secure cloud connectivity.",
   },
 ];
 
@@ -69,14 +69,14 @@ export function About() {
           eyebrow="// about"
           title={
             <>
-              Securing the{" "}
+              Keeping networks{" "}
               <span className="bg-gradient-to-r from-primary to-teal-300 bg-clip-text text-transparent">
-                cloud-edge
+                always-on
               </span>{" "}
-              one policy at a time
+              one packet at a time
             </>
           }
-          description="A networking & security specialist who blends enterprise vendor training with hands-on build experience — from NGFW policy tuning to shipping full-stack secure apps."
+          description="A networking & IT infrastructure specialist who blends hands-on vendor experience with real build skills — from configuring firewalls & VPNs to monitoring, troubleshooting and automation."
         />
 
         <div className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
@@ -101,12 +101,12 @@ export function About() {
 
             <div className="mt-6 flex flex-wrap gap-2">
               {[
-                "Zero Trust Architecture",
-                "NGFW",
-                "Cloud Security",
-                "Network Automation",
+                "TCP/IP",
+                "Routing & Switching",
+                "VLAN & VPN",
+                "Network Monitoring",
+                "Firewall Config",
                 "Python",
-                "AWS",
               ].map((t) => (
                 <span
                   key={t}

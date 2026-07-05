@@ -11,7 +11,7 @@ import {
   ArrowDown,
   ShieldCheck,
   Cpu,
-  Cloud,
+  Network,
 } from "lucide-react";
 import { profile } from "@/lib/portfolio-data";
 import { DigitalRain } from "./digital-rain";
@@ -83,7 +83,7 @@ export function Hero() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
               </span>
-              Open to Cybersecurity / Cloud Security roles
+              Open to NOC / Network Support / IT Infrastructure roles
             </motion.div>
 
             <motion.h1
@@ -110,12 +110,12 @@ export function Hero() {
                 <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
                 <span className="h-3 w-3 rounded-full bg-green-400/80" />
                 <span className="ml-2 text-xs text-muted-foreground">
-                  nafis@portfolio: ~/whoami
+                  nafis@portfolio: ~/network-status
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-x-2">
                 <span className="text-emerald-400">$</span>
-                <span className="text-muted-foreground">whoami --role</span>
+                <span className="text-muted-foreground">netstat --role</span>
               </div>
               <div className="mt-1">
                 <span className="text-glow text-lg font-semibold text-primary sm:text-xl">
@@ -205,7 +205,7 @@ export function Hero() {
               <div className="relative overflow-hidden rounded-2xl border border-border/70 bg-card/80 p-6 shadow-2xl backdrop-blur-xl">
                 <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-primary">
                   <span className="h-1.5 w-1.5 rounded-full bg-primary pulse-ring" />
-                  Secure
+                  Online
                 </div>
 
                 {/* Avatar / monogram */}
@@ -219,10 +219,10 @@ export function Hero() {
                   <div>
                     <p className="text-base font-semibold">{profile.name}</p>
                     <p className="text-xs text-muted-foreground">
-                      Cloud Security & Network Automation
+                      NOC · Network Support · IT Infrastructure
                     </p>
                     <p className="mt-0.5 font-mono text-[10px] text-primary">
-                      MCA Networking @ SRMIST · CGPA 9.0
+                      MCA Networking @ SRMIST · CGPA 9.59
                     </p>
                   </div>
                 </div>
@@ -230,9 +230,9 @@ export function Hero() {
                 {/* Mini stats */}
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {[
-                    { icon: ShieldCheck, label: "Internships", value: "5+" },
+                    { icon: Network, label: "Internships", value: "7+" },
                     { icon: Cpu, label: "Certs", value: "11+" },
-                    { icon: Cloud, label: "Vendors", value: "6" },
+                    { icon: ShieldCheck, label: "Net Tools", value: "6" },
                   ].map((s) => (
                     <div
                       key={s.label}
@@ -250,10 +250,10 @@ export function Hero() {
                 {/* Vendor chips */}
                 <div className="mt-5">
                   <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-muted-foreground">
-                    Enterprise Stack
+                    Network Stack
                   </p>
                   <div className="flex flex-wrap gap-1.5">
-                    {["Palo Alto", "Zscaler", "AWS", "Azure", "Fortinet", "Juniper"].map(
+                    {["Cisco", "Fortinet", "Juniper", "Palo Alto", "AWS", "Azure"].map(
                       (v) => (
                         <span
                           key={v}
@@ -268,9 +268,9 @@ export function Hero() {
 
                 {/* Terminal footer line */}
                 <div className="mt-5 border-t border-border/60 pt-3 font-mono text-[11px] text-muted-foreground">
-                  <span className="text-emerald-400">●</span> system_status:{" "}
-                  <span className="text-primary">secured</span> · uptime:{" "}
-                  <span className="text-foreground">100%</span>
+                  <span className="text-emerald-400">●</span> network_status:{" "}
+                  <span className="text-primary">operational</span> · uptime:{" "}
+                  <span className="text-foreground">99.9%</span>
                 </div>
               </div>
 
@@ -280,8 +280,8 @@ export function Hero() {
                 transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -right-6 -top-6 flex items-center gap-2 rounded-full border border-primary/40 bg-card/90 px-3 py-1.5 shadow-xl backdrop-blur"
               >
-                <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                <span className="text-xs font-medium">Zero Trust Ready</span>
+                <Network className="h-3.5 w-3.5 text-primary" />
+                <span className="text-xs font-medium">Always-On Network</span>
               </motion.div>
             </div>
           </motion.div>
