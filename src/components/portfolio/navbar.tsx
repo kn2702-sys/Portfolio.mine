@@ -2,15 +2,29 @@
 
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence, useScroll, useSpring } from "framer-motion";
-import { Menu, X, Terminal, Download } from "lucide-react";
+import { Menu, X, Terminal, Download, Search } from "lucide-react";
 import { navItems, profile } from "@/lib/portfolio-data";
 import { ThemeToggle } from "./theme-toggle";
+import { CommandPalette } from "./command-palette";
 import { cn } from "@/lib/utils";
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("home");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+
+  // Listen for the ⌘K shortcut so the navbar trigger reflects state
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((v) => !v);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const { scrollYProgress } = useScroll();
   const progress = useSpring(scrollYProgress, {
@@ -109,6 +123,18 @@ export function Navbar() {
 
           {/* Actions */}
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label="Search (⌘K)"
+              onClick={() => setPaletteOpen(true)}
+              className="hidden items-center gap-2 rounded-md border border-border bg-card/50 px-2.5 py-2 text-xs text-muted-foreground transition-colors hover:border-primary/50 hover:text-foreground md:inline-flex"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Search</span>
+              <kbd className="rounded border border-border bg-background/60 px-1 py-0.5 font-mono text-[9px]">
+                ⌘K
+              </kbd>
+            </button>
             <a
               href={profile.resumeUrl}
               download
@@ -186,6 +212,8 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
     </>
   );
 }

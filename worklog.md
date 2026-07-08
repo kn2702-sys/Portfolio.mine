@@ -154,3 +154,47 @@ Verification (Agent Browser):
 Stage Summary:
 - Phone number is now fully unobtainable by a site visitor: not in visible text, not in tel: href (inspect-element safe), not in clipboard on copy
 - Only "+91-******3580" exists anywhere a visitor can reach; real number lives only as an unused data field
+
+---
+Task ID: UPDATE-4
+Agent: main (orchestrator)
+Task: Add professional "different aspects" — NOC live dashboard, network topology, command palette
+
+Work Log:
+- Built src/components/portfolio/noc-dashboard.tsx — simulated NOC monitoring panel:
+  * 4 live-updating metric cards (Uptime, Latency, Throughput, Packet Loss) with trend arrows + SVG sparklines
+  * Combined metrics+series into single useState to avoid cascading setState (lint-safe)
+  * Node health grid (24 nodes, 22 healthy/1 warn/1 down) with color-coded squares
+  * Event log with BGP/VPN/VLAN/DHCP entries
+  * Live UTC clock, status footer ("overall_status: operational")
+  * Updates every 2s via setInterval
+- Built src/components/portfolio/network-topology.tsx — interactive enterprise network diagram:
+  * SVG topology: ISP → Edge Router → NGFW → Core Switch → 3 VLANs (Servers/Users/Wi-Fi) + VPN Gateway → Cloud
+  * Clickable nodes with animated packet flow on active links, selection ring pulse
+  * Inspector side panel showing selected node detail + concepts (BGP, NAT, ACLs, Inter-VLAN routing, IPsec VPN, etc.)
+  * Color-coded legend (routing/security=emerald, transport/access=teal, needs-attention=amber)
+- Built src/components/portfolio/command-palette.tsx — ⌘K command palette:
+  * Controlled component (open + onOpenChange props), owned by Navbar
+  * Searches across Navigation (10 sections), Actions (Download Resume, Toggle theme), Links (GitHub, LinkedIn, Email)
+  * Keyboard nav: ↑↓ to move, ↵ to select, Esc to close
+  * Fuzzy filter on label/group/keywords
+  * Grouped results with icons + hints
+- Updated navbar.tsx: added ⌘K Search trigger button (with kbd hint), Ctrl/Cmd+K listener, renders <CommandPalette>
+- Updated portfolio-data.ts: navItems now 10 entries (added NOC + Topology)
+- Updated page.tsx: inserted <NocDashboard/> after Skills, <NetworkTopology/> after Experience; removed CommandPalette (now in navbar)
+- Fixed lint: removed useRef, merged cascading setState into single state object
+
+Verification (Agent Browser + VLM):
+- 10 nav items present incl NOC + Topology ✓; ⌘K Search trigger in navbar ✓
+- NOC dashboard DOM: live metrics (Uptime 99.98%, Latency 16-21ms, Throughput 4.9-5.2Gbps, Packet Loss 0.03-0.05%), 22/24 healthy, UTC clock updating ✓
+- VLM NOC viewport: "metric cards with values+sparklines, node health grid (green/orange/red), event log... realistic for a NOC" ✓
+- VLM topology: "nodes like routers, firewalls, switches, VLANs, cloud, VPN... labeled and interconnected... inspector shows config... demonstrates enterprise network architecture knowledge" ✓
+- Topology click interactivity: clicking ISP node changed inspector NGFW→Edge Router ✓
+- Command palette: Ctrl+K opens; search "github"→"Open GitHub"; search "theme"→"Toggle theme → light"; Esc closes ✓
+- No console errors, no page errors; final lint 0 errors/0 warnings
+
+Stage Summary:
+- Portfolio now has 3 new professional aspects: live NOC dashboard, interactive network topology, ⌘K command palette
+- 10 sections total (Home, About, Skills, NOC, Experience, Topology, Projects, Certs, Education, Contact)
+- All interactive features verified working end-to-end
+- VLM: "professional and visually cohesive... appealing to recruiters seeking structured, technical presentations"
