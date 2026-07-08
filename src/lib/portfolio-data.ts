@@ -21,6 +21,7 @@ export const profile = {
   headline: "NOC Engineer • Network Support",
   location: "Purba Barddhaman, West Bengal, India",
   phone: "+91-7908673580",
+  phoneMasked: "+91-******3580",
   email: "kn2702@srmist.edu.in",
   resumeUrl: "/Kazi-Nafis-Nawaz-Resume.pdf",
   socials: {

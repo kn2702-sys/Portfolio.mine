@@ -104,3 +104,29 @@ Stage Summary:
 - All user-requested fixes applied: LinkedIn URL, education dates removed, MCA marked completed, CGPA corrected to 9.59
 - Network-focused skills, projects (Enterprise Network Design Lab as primary), and messaging throughout
 - Cybersecurity/cloud preserved as secondary "references" per user request
+
+---
+Task ID: UPDATE-2
+Agent: main (orchestrator)
+Task: Hide the contact number using asterisks (*)
+
+Work Log:
+- Added profile.phoneMasked = "+91-******3580" to src/lib/portfolio-data.ts (keeps country code + last 4 visible, masks middle 6 digits)
+- Updated src/components/portfolio/contact.tsx:
+  * Added display: profile.phoneMasked to the Phone channel object
+  * Changed visible text rendering to {ch.display ?? ch.value} so phone shows masked, email/location fall back to value
+  * Kept tel: href on real profile.phone (click-to-call still works)
+  * Kept copy button copying real profile.phone (intentional recruiter action)
+- Footer phone is icon-only link (no visible digits) — no change needed
+- Hero shows location only, not phone — no change needed
+
+Verification (Agent Browser):
+- Phone display text: "+91-******3580" ✓ (masked with *)
+- tel: href: "tel:+91-7908673580" ✓ (call link still functional with real number)
+- Full number "7908673580" NOT visible anywhere on page ✓
+- Masked "******3580" IS displayed ✓
+- Lint: 0 errors, 0 warnings
+
+Stage Summary:
+- Phone number is now hidden from casual view using asterisks; only the masked "+91-******3580" is shown
+- Call link remains functional for recruiters who click through; copy copies the real number on intentional action

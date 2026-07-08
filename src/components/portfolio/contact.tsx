@@ -71,6 +71,7 @@ export function Contact() {
     {
       label: "Phone",
       value: profile.phone,
+      display: profile.phoneMasked,
       href: `tel:${profile.phone}`,
       icon: Phone,
     },
@@ -129,7 +130,7 @@ export function Contact() {
                         href={ch.href}
                         className="block truncate text-sm font-medium text-foreground hover:text-primary"
                       >
-                        {ch.value}
+                        {ch.display ?? ch.value}
                       </a>
                     </div>
                     <button
