@@ -85,7 +85,7 @@ export function Footer() {
             <div className="flex flex-wrap gap-2">
               {[
                 { icon: Mail, href: `mailto:${profile.email}`, label: "Email" },
-                { icon: Phone, href: `tel:${profile.phone}`, label: "Phone" },
+                { icon: Phone, href: profile.socials.phone, label: "Phone" },
                 { icon: Github, href: profile.socials.github, label: "GitHub" },
                 { icon: Linkedin, href: profile.socials.linkedin, label: "LinkedIn" },
               ].map((s) => (

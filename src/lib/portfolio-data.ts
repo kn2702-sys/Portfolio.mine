@@ -28,7 +28,7 @@ export const profile = {
     github: "https://github.com/kn2702-sys",
     linkedin: "https://www.linkedin.com/in/kazi-nafis-nawaz-55b670393/",
     email: "mailto:kn2702@srmist.edu.in",
-    phone: "tel:+917908673580",
+    phone: "tel:+91-******3580",
   },
   summary:
     "MCA (Networking) graduate with hands-on experience through 7+ industry internships in networking, cloud infrastructure, cybersecurity, and technical support. Strong knowledge of TCP/IP, routing & switching, DNS, DHCP, VLANs, VPN, Windows/Linux fundamentals, AWS, Azure, firewall configuration, network monitoring, and troubleshooting. Seeking an entry-level NOC Engineer, Network Support Engineer, or IT Infrastructure role.",

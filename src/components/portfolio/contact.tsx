@@ -70,9 +70,9 @@ export function Contact() {
     },
     {
       label: "Phone",
-      value: profile.phone,
+      value: profile.phoneMasked,
       display: profile.phoneMasked,
-      href: `tel:${profile.phone}`,
+      href: `tel:${profile.phoneMasked}`,
       icon: Phone,
     },
     {
