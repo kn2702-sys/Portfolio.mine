@@ -198,3 +198,31 @@ Stage Summary:
 - 10 sections total (Home, About, Skills, NOC, Experience, Topology, Projects, Certs, Education, Contact)
 - All interactive features verified working end-to-end
 - VLM: "professional and visually cohesive... appealing to recruiters seeking structured, technical presentations"
+
+---
+Task ID: UPDATE-5
+Agent: main (orchestrator)
+Task: Fix LinkedIn link everywhere — ensure the correct working URL is used across the whole site
+
+Work Log:
+- Audited all LinkedIn references via grep — found 1 hardcoded OLD URL in experience.tsx ("https://www.linkedin.com/in/kazi-nafis-nawaz/" without ID suffix); all other references correctly used profile.socials.linkedin
+- Fixed src/components/portfolio/experience.tsx:
+  * Added `profile` to the import from portfolio-data
+  * Replaced hardcoded href with `{profile.socials.linkedin}` for the "View full history on LinkedIn" CTA
+- Single source of truth confirmed: src/lib/portfolio-data.ts line 29 holds the only LinkedIn URL string: "https://www.linkedin.com/in/kazi-nafis-nawaz-55b670393/"
+- 5 components consume it via profile.socials.linkedin: hero, contact, footer, experience, command-palette
+- Post-fix grep: only 1 linkedin.com string exists in src (the data file) ✓
+
+Verification (Agent Browser):
+- All 4 LinkedIn links in DOM now resolve to https://www.linkedin.com/in/kazi-nafis-nawaz-55b670393/:
+  1. Hero LinkedIn icon button
+  2. Experience "View full history on LinkedIn" (the fixed one)
+  3. Contact "LinkedIn" button
+  4. Footer LinkedIn icon
+- All 4 links have target="_blank" + rel="noreferrer" (open safely in new tab)
+- Command palette "Open LinkedIn" action uses window.open(profile.socials.linkedin, "_blank", "noreferrer") ✓
+- Lint: 0 errors, 0 warnings
+
+Stage Summary:
+- LinkedIn link is now consistent and correct everywhere — single source of truth in portfolio-data.ts, consumed by all 5 components
+- The previously broken/old URL in the Experience section is fixed

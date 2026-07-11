@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import { Briefcase, MapPin, ExternalLink, ChevronRight } from "lucide-react";
-import { experiences } from "@/lib/portfolio-data";
+import { experiences, profile } from "@/lib/portfolio-data";
 import { SectionHeading } from "./section-heading";
 import { cn } from "@/lib/utils";
 
@@ -164,7 +164,7 @@ export function Experience() {
           className="mt-10 flex justify-center"
         >
           <a
-            href="https://www.linkedin.com/in/kazi-nafis-nawaz/"
+            href={profile.socials.linkedin}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 rounded-md border border-border bg-card/50 px-4 py-2.5 text-sm font-medium text-foreground backdrop-blur transition-colors hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
