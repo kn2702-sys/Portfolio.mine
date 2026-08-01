@@ -157,7 +157,7 @@ I am actively seeking opportunities in:
 
 **Kazi Nafis Nawaz**
 
-📧 Email: *(Add your email here)*
+📧 Email: kn2702@srmist.edu.in
 
 💼 LinkedIn: https://linkedin.com/in/kazi-nafis-nawaz-55b670393
 
